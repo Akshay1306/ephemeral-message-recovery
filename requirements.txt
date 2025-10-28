@@ -1,0 +1,17 @@
+git add docs/research_notes.md
+git commit -m "added research notes on whatsapp and signal db structure"
+```
+
+---
+
+## **STEP 4: Create Requirements File (5 minutes)**
+
+### Create requirements.txt
+```
+# Core dependencies
+sqlite3  # Built-in Python module for SQLite
+
+# Future additions (commented out for now)
+# pycryptodome  # For encrypted databases
+# pillow  # For image thumbnail processing
+# pandas  # For data analysis and reporting
