@@ -242,7 +242,7 @@ def main():
     print()
     
     # For testing
-    test_db = "../test_data/sample_msgstore.db"
+    test_db = os.path.join("test_data", "sample_msgstore.db")
     
     if not os.path.exists(test_db):
         print(f"[-] Test database not found: {test_db}")
