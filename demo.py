@@ -18,7 +18,7 @@ def demo():
     """
     print("╔" + "═" * 58 + "╗")
     print("║" + " " * 10 + "EPHEMERAL MESSAGE RECOVERY DEMO" + " " * 16 + "║")
-    print("║" + " " * 18 + "By [Your Name]" + " " * 27 + "║")
+    print("║" + " " * 18 + "By Akshay" + " " * 27 + "║")
     print("╚" + "═" * 58 + "╝")
     print()
     
