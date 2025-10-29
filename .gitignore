@@ -1,0 +1,35 @@
+Create a file named `.gitignore` in your root folder:
+```
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+test_data/*.db
+test_data/*.db-wal
+test_data/*.db-shm
+!test_data/create_sample_db.py
+
+# Temporary files
+*.log
+temp/
+scratch/
+
+# Don't commit real evidence
+real_data/
+extracted_devices/
