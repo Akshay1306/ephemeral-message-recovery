@@ -1,7 +1,7 @@
 """
 SQLite Parser for Ephemeral Message Recovery
-Author: Akshay
-Date: October 2025
+Author: [Your Name]
+Date: October 2024
 
 This module parses SQLite databases to recover "deleted" messages
 from messaging apps like WhatsApp and Signal.
@@ -22,7 +22,6 @@ from datetime import datetime
 # - Export results to JSON or CSV
 # - Add visualization of message timeline
 # - Maybe web interface? Flask could work
-
 
 class EphemeralMessageParser:
     """
@@ -89,12 +88,6 @@ class EphemeralMessageParser:
         print(f"[+] Found {len(tables)} tables")
         return tables
     
-    def close(self):
-        """Close database connection"""
-        if self.connection:
-            self.connection.close()
-            print("[+] Database connection closed")
-    
     def get_whatsapp_messages(self, limit=50):
         """
         Retrieve recent messages from WhatsApp database
@@ -148,8 +141,6 @@ class EphemeralMessageParser:
                 return []
         
         messages = []
-        total_count = 0  # Was planning to use this but didn't need it
-        
         for row in cursor.fetchall():
             msg = {
                 'id': row[0],
@@ -160,7 +151,6 @@ class EphemeralMessageParser:
                 'media_size': row[5]
             }
             messages.append(msg)
-            # total_count += 1  # Decided not to count manually
         
         print(f"[+] Retrieved {len(messages)} messages")
         return messages
@@ -200,8 +190,6 @@ class EphemeralMessageParser:
             
             view_once_msgs = []
             for row in cursor.fetchall():
-                # TODO: This timestamp might be wrong for different timezones
-                # Works fine for my testing but need to verify with real devices
                 msg = {
                     'id': row[0],
                     'chat': row[1],
@@ -214,22 +202,110 @@ class EphemeralMessageParser:
                 }
                 view_once_msgs.append(msg)
             
+            # Debug: Print first few results to see what we're getting
+            # (Uncomment when troubleshooting)
+            # for msg in view_once_msgs[:3]:
+            #     print(f"DEBUG: {msg}")
+            
             print(f"[+] Found {len(view_once_msgs)} View Once messages")
             
             # Count how many were already viewed (potentially recoverable)
             viewed_count = sum(1 for m in view_once_msgs if m['status'] == 'viewed')
             print(f"[!] {viewed_count} were already viewed (marked as 'deleted')")
             
-            # Debug: Print first few results to see what we're getting
-            # (Uncomment when troubleshooting)
-            # for msg in view_once_msgs[:3]:
-            #     print(f"DEBUG: {msg}")
-            
             return view_once_msgs
             
         except sqlite3.OperationalError as e:
             print(f"[-] Error querying View Once messages: {e}")
             return []
+    
+    def close(self):
+        """Close database connection"""
+        if self.connection:
+            self.connection.close()
+            print("[+] Database connection closed")
+    
+    # ============================================
+    # NEW METHODS - Added for Phase 1 enhancement
+    # ============================================
+    
+    def analyze_with_wal(self):
+        """
+        Analyze database with WAL file recovery
+        
+        Returns:
+            dict: Combined results from database and WAL
+        """
+        from wal_parser import WALParser
+        
+        results = {
+            'database_messages': [],
+            'wal_messages': [],
+            'total_recovered': 0
+        }
+        
+        # Get messages from main database
+        results['database_messages'] = self.find_view_once_messages()
+        
+        # Check for WAL file
+        wal_path = self.db_path + "-wal"
+        wal_parser = WALParser(wal_path)
+        
+        if wal_parser.check_wal_file():
+            print("\n[+] WAL file found - analyzing...")
+            results['wal_messages'] = wal_parser.find_message_patterns()
+        else:
+            print("\n[!] No WAL file found (normal for older databases)")
+        
+        results['total_recovered'] = len(results['database_messages']) + len(results['wal_messages'])
+        
+        return results
+    
+    def correlate_with_cache(self, cache_path):
+        """
+        Correlate database findings with cache files
+        
+        Args:
+            cache_path: Path to app cache directory
+            
+        Returns:
+            dict: Correlated results
+        """
+        from cache_scanner import CacheScanner
+        
+        print("\n[+] Scanning cache directory...")
+        scanner = CacheScanner(cache_path)
+        cache_files = scanner.scan_directory()
+        vo_thumbnails = scanner.find_view_once_thumbnails(cache_files)
+        
+        # Get database messages
+        db_messages = self.find_view_once_messages()
+        
+        # Try to correlate
+        correlations = []
+        for msg in db_messages:
+            msg_timestamp = msg['timestamp']
+            
+            # Look for cache files around the same time
+            for cache_file in vo_thumbnails:
+                time_diff = abs((cache_file['created'] - msg_timestamp).total_seconds())
+                
+                # If within 5 minutes, likely related
+                if time_diff < 300:
+                    correlations.append({
+                        'message': msg,
+                        'cache_file': cache_file,
+                        'confidence': 'high' if time_diff < 60 else 'medium',
+                        'time_diff_seconds': time_diff
+                    })
+        
+        print(f"[+] Found {len(correlations)} correlations between DB and cache")
+        
+        return {
+            'database_messages': db_messages,
+            'cache_files': vo_thumbnails,
+            'correlations': correlations
+        }
 
 
 # Simple test function
@@ -242,7 +318,7 @@ def main():
     print()
     
     # For testing
-    test_db = os.path.join("test_data", "sample_msgstore.db")
+    test_db = "test_data/sample_msgstore.db"
     
     if not os.path.exists(test_db):
         print(f"[-] Test database not found: {test_db}")
