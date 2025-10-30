@@ -1,7 +1,7 @@
 """
 SQLite Parser for Ephemeral Message Recovery
-Author: [Your Name]
-Date: October 2024
+Author: Akshay
+Date: October 2025
 
 This module parses SQLite databases to recover "deleted" messages
 from messaging apps like WhatsApp and Signal.
