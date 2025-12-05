@@ -1,77 +1,153 @@
 # Ephemeral Message Recovery Tool
 
-A specialized forensic tool for recovering "deleted" or self-destructing messages from messaging applications like WhatsApp, Signal, Telegram, and Snapchat.
+A professional forensic tool for analyzing WhatsApp chat exports to identify and catalog View Once messages, deleted messages, and ephemeral content metadata.
 
 ## 🎯 Key Features
 
-- **Multi-Source Recovery**: Analyzes databases, WAL files, cache directories, and memory dumps
-- **App-Specific Expertise**: Deep knowledge of each app's deletion mechanisms
-- **Correlation Engine**: Combines evidence from multiple sources for higher confidence
-- **Forensic Reporting**: Generates professional reports (HTML/JSON/Text)
-- **Dual Interface**: Both GUI and CLI available
-- **Chain of Custody**: Maintains evidence integrity with hash verification
+- **View Once Detection**: Identifies viewed ephemeral messages in chat exports
+- **Media Type Classification**: Categorizes content as image, video, audio, document, or archive
+- **Deleted Message Tracking**: Catalogs deleted messages with timestamps and senders
+- **Professional Reports**: Generates beautiful HTML reports and machine-readable JSON
+- **Chronological Sorting**: Shows most recent messages first
+- **Zero Dependencies**: Pure Python - no external libraries required!
+- **Command Line Interface**: Simple, powerful CLI for automation
 
-## 📱 Supported Applications
+## 📱 What It Analyzes
 
-| App | Status | Capabilities |
-|-----|--------|--------------|
-| **WhatsApp** | ✅ Full Support | View Once messages, database analysis, cache recovery |
-| **Signal** | ⚠️ Partial | Encryption handling, disappearing messages (requires key) |
-| **Telegram** | 🔄 Planned | Secret chat recovery |
-| **Snapchat** | 🔄 Planned | Snap cache recovery |
+| Content Type | Detection |
+|-----|--------|
+| **View Once Messages** | ✅ Detects viewed ephemeral content with timestamps |
+| **Deleted Messages** | ✅ Identifies "This message was deleted" indicators |
+| **Media Type** | ✅ Classifies: Images, Videos, Audio, Documents, Archives |
+| **Omitted Media** | ✅ Finds media excluded from export |
 
 ## 🚀 Quick Start
 
 ### Installation
 ```bash
-git clone https://github.com/yourusername/ephemeral-recovery
-cd ephemeral-recovery
+git clone https://github.com/Akshay1306/ephemeral-message-recovery
+cd ephemeral-message-recovery
 ```
 
-No external dependencies required for basic functionality!
+**No dependencies required!** Pure Python 3.6+ with tkinter (included in standard Python)
 
-### GUI Mode (Recommended)
+### GUI Mode (Recommended for Beginners) 🖱️
 ```bash
-python recovery_tool.py
+# Windows
+gui.bat
+
+# Linux/Mac
+chmod +x gui.sh
+./gui.sh
+
+# Or directly
+python gui_tool.py
 ```
 
-### CLI Mode
+**Features:**
+- 📁 Easy file selection with browse button
+- ⚙️ Visual options for report format
+- 📊 Real-time results display
+- 🌐 Auto-open reports in browser
+- ❓ Built-in help system
+
+### Command Line Mode (For Advanced Users) ⌨️
 ```bash
-# Quick scan
-python recovery_tool.py --cli quick-scan --db msgstore.db
+# Analyze a WhatsApp chat export
+python ephemeral_tool.py chat.txt
 
-# Full analysis
-python recovery_tool.py --cli analyze --db msgstore.db --app whatsapp --include-wal
+# Generate HTML report
+python ephemeral_tool.py chat.txt -o report.html
 
-# With report
-python recovery_tool.py --cli analyze --db msgstore.db --app whatsapp --report output.html --format html
+# Generate JSON report
+python ephemeral_tool.py chat.txt -o report.json --format json
+
+# Generate both reports
+python ephemeral_tool.py chat.txt --format both
+
+# Quiet mode (summary only)
+python ephemeral_tool.py chat.txt --quiet
+```
+
+### Exporting WhatsApp Chats
+
+**Android:**
+1. Open WhatsApp → Select chat
+2. Menu (⋮) → More → Export chat
+3. Choose "Without media"
+4. Save `chat.txt`
+
+**iPhone:**
+1. Open WhatsApp → Select chat
+2. Tap contact name → Export Chat
+3. Choose "Without Media"
+4. Save file
+
+## 📊 Example Output
+
+```
+📊 ANALYSIS RESULTS:
+======================================================================
+Total Messages: 532
+
+🔐 VIEW ONCE MEDIA (Ephemeral Content): 6
+⚠️  Possible View Once / Omitted Media: 67
+
+📁 MEDIA TYPE BREAKDOWN:
+  📷 Images: 0
+  🎥 Videos: 0
+  🎵 Audio: 4
+  📄 Documents: 45
+  📦 Archives: 5
+  ❓ Unknown: 19
 ```
 
 ## 📚 Documentation
 
-- [Quick Start Guide](docs/quick_start.md)
-- [Research Notes](docs/research_notes.md)
-- [Development Progress](docs/progress_log.md)
-- [Review Presentation](docs/review_presentation.md)
+### 🚀 User Guides
+- **[📑 Documentation Index](DOCUMENTATION_INDEX.md)** - Complete documentation map
+- **[⚡ Quick Start](QUICKSTART.md)** - 5-minute getting started guide ⭐ START HERE
+- **[🖱️ GUI Guide](GUI_GUIDE.md)** - Complete graphical interface tutorial
+- **[⌨️ Usage Guide](USAGE.md)** - Complete command-line reference
+- **[📱 Chat Export Guide](CHAT_EXPORT_GUIDE.md)** - How to export WhatsApp chats
+
+### 💻 Developer Documentation
+- **[🔧 Technical Documentation](TECHNICAL_DOCUMENTATION.md)** - Architecture, APIs, algorithms
+- **[🚢 Deployment Guide](DEPLOYMENT_GUIDE.md)** - Installation, Docker, server setup
+- **[📝 Changelog](CHANGELOG.md)** - Version history and updates
+
+### 📂 Additional Resources
+- [📊 Research Notes](docs/research_notes.md)
+- [🔄 Development Progress](docs/progress_log.md)
+- [📄 How to Use](HOW_TO_USE.md)
 
 ## 🔍 How It Works
+
 ```
-Input: Device database/backup
+WhatsApp Chat Export (chat.txt)
          ↓
-   ┌────────────────┐
-   │  SQLite Parser │ → Main database records
-   ├────────────────┤
-   │   WAL Parser   │ → Recently deleted messages
-   ├────────────────┤
-   │ Cache Scanner  │ → Thumbnails & temp files
-   ├────────────────┤
-   │ Memory Forensic│ → Live memory capture
-   └────────────────┘
+   ┌────────────────────┐
+   │   Parse Messages   │ → Extract all messages with regex
+   └────────────────────┘
          ↓
-   Correlation Engine → Combines all sources
+   ┌────────────────────┐
+   │  Detect Empty Msgs │ → Find viewed View Once content
+   └────────────────────┘
          ↓
-   Report Generator → Professional forensic report
+   ┌────────────────────┐
+   │ Classify Media Type│ → Image/Video/Audio/Document/Archive
+   └────────────────────┘
+         ↓
+   ┌────────────────────┐
+   │ Sort by Timestamp  │ → Most recent first
+   └────────────────────┘
+         ↓
+   ┌────────────────────┐
+   │ Generate Report    │ → HTML (visual) or JSON (data)
+   └────────────────────┘
 ```
+
+**Key Insight**: WhatsApp chat exports preserve metadata about View Once messages even after the content expires. Empty messages with timestamps indicate viewed ephemeral content.
 
 ## 🎓 Educational Value
 
@@ -99,69 +175,87 @@ This project demonstrates:
 - Illegal access to devices
 
 ## 🛠️ Project Structure
+
 ```
 ephemeral-message-recovery/
-├── src/
-│   ├── sqlite_parser.py         # Main database parser
-│   ├── wal_parser.py             # WAL file recovery
-│   ├── cache_scanner.py          # Cache file analysis
-│   ├── signal_analyzer.py        # Signal-specific
-│   ├── crypto_utils.py           # Encryption handling
-│   ├── correlation_engine.py    # Multi-source correlation
-│   ├── report_generator.py      # Report generation
-│   ├── cli_interface.py         # Command-line interface
-│   ├── gui_interface.py         # Graphical interface
-│   └── utils.py                  # Helper functions
-├── docs/
-│   ├── project_proposal.md
+├── gui_tool.py               # ⭐ GUI application (double-click friendly!)
+├── ephemeral_tool.py         # ⭐ CLI tool (command-line)
+├── gui.bat / gui.sh          # GUI launchers
+├── parse_export.py           # Original parser with HTML generation
+├── USAGE.md                  # Comprehensive usage guide
+├── README.md                 # This file
+├── requirements.txt          # No dependencies! (Pure Python)
+├── docs/                     # Documentation
+│   ├── quick_start.md
 │   ├── research_notes.md
 │   ├── progress_log.md
-│   └── quick_start.md
-├── test_data/
-│   └── create_sample_db.py
-├── recovery_tool.py              # Main entry point
-├── demo.py                       # Basic demo
-└── demo_advanced.py              # Advanced demo
+│   └── project_proposal.md
+├── real_data/                # Your actual chat exports
+│   └── chat.txt
+├── reports/                  # Generated reports (auto-created)
+│   ├── chat_analysis_*.html
+│   └── chat_analysis_*.json
+└── test_data/                # Test databases and samples
 ```
 
 ## 📊 Current Status
 
-**Version:** 0.1.0  
-**Development Time:** 2 weeks  
-**Lines of Code:** ~2,000+  
-**Test Coverage:** Sample data included
+**Version:** 1.0.0  
+**Status:** Production Ready  
+**Lines of Code:** ~1,700  
+**Dependencies:** None (Pure Python 3.6+ with tkinter)
 
-**Completed:**
-- ✅ WhatsApp View Once recovery
-- ✅ WAL file parsing
-- ✅ Cache file scanning
-- ✅ Correlation engine
-- ✅ Report generation
-- ✅ GUI & CLI interfaces
+**Features:**
+- ✅ WhatsApp chat export parsing
+- ✅ View Once message detection
+- ✅ Media type classification (6 types)
+- ✅ Deleted message tracking
+- ✅ HTML report generation (beautiful visualizations)
+- ✅ JSON export for data analysis
+- ✅ Chronological sorting (newest first)
+- ✅ **Graphical User Interface (GUI)** - Easy point-and-click
+- ✅ Command-line interface (CLI) - For automation
+- ✅ Batch processing support
+- ✅ Auto-open reports in browser
+- ✅ Zero external dependencies
 
-**In Progress:**
-- 🔄 Signal encryption handling
-- 🔄 Memory forensics module
-- 🔄 Additional app support
+## 💡 What You Can Learn
+
+This project demonstrates:
+- **Text Processing**: Regex patterns, Unicode handling, multiline parsing
+- **Data Analysis**: Classification, sorting, aggregation
+- **Report Generation**: HTML templating, CSS styling, JSON serialization
+- **CLI Design**: argparse, user-friendly interfaces, error handling
+- **Forensics**: Understanding how "deleted" data persists
+- **Pure Python**: No dependencies - just standard library
 
 ## 🤝 Contributing
 
-Contributions welcome! Areas needing work:
-- Additional app support (Telegram, Snapchat)
-- iOS backup analysis
-- Memory forensics improvements
-- Test coverage expansion
+Contributions welcome! Ideas for expansion:
+- Support for other messaging apps (Signal, Telegram)
+- Database decryption tools
+- Statistical analysis features
+- GUI interface
+- Automated timeline generation
+- Export format variations
 
 ## 📝 License
 
-This project is for educational and legitimate forensic purposes only.
-Use responsibly and in compliance with applicable laws.
+MIT License - See LICENSE file for details.
+
+**Ethical Use**: This tool is for educational, forensic, and legitimate investigative purposes only. Always obtain proper authorization and comply with applicable laws.
 
 ## 👤 Author
 
-[Your Name]  
-Project started: October 2024  
-Contact: [Your Email]
+**Akshay1306**  
+GitHub: [@Akshay1306](https://github.com/Akshay1306)  
+Project: [ephemeral-message-recovery](https://github.com/Akshay1306/ephemeral-message-recovery)
+
+---
+
+⭐ If you find this tool useful, please star the repository!
+
+💬 Questions or issues? Open an issue on GitHub.
 
 ## 🙏 Acknowledgments
 

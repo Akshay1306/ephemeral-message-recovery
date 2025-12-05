@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Forensic Analysis Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .evidence-item {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+        }
+        .finding-item {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #e8f8f5;
+            border-left: 4px solid #27ae60;
+        }
+        .confidence-high { color: #27ae60; font-weight: bold; }
+        .confidence-medium { color: #f39c12; font-weight: bold; }
+        .confidence-low { color: #e74c3c; font-weight: bold; }
+        .hash { 
+            font-family: monospace; 
+            font-size: 0.8em;
+            word-break: break-all;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>FORENSIC ANALYSIS REPORT</h1>
+        <p>Ephemeral Message Recovery Tool v0.1</p>
+        <p>Generated: 2025-10-30 11:03:21</p>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Case Information</h2>
+        <table>
+            <tr><th>Case Number</th><td>AUTO_20251030_110321</td></tr>
+            <tr><th>Description</th><td>Whatsapp message recovery</td></tr>
+            <tr><th>Analyst</th><td>CLI User</td></tr>
+            <tr><th>Analysis Date</th><td>2025-10-30 11:03:21</td></tr>
+        </table>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Evidence Items (1)</h2>
+        
+        <div class="evidence-item">
+            <strong>EVIDENCE_001</strong> - database<br>
+            <strong>Source:</strong> test_data/sample_msgstore.db<br>
+            <strong>Description:</strong> Whatsapp message database<br>
+            <strong>SHA256:</strong> <span class="hash">212426e26a6420ffdf35b34f919ead61f948163f80391d0350471de883a743d1</span><br>
+            <strong>Collected:</strong> 2025-10-30 11:03:21
+        </div>
+
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Findings (2)</h2>
+        
+        <div class="finding-item">
+            <strong>FINDING_001</strong> - recovered_message<br>
+            <strong>Confidence:</strong> <span class="confidence-high">95%</span><br>
+            <strong>Description:</strong> Recovered View Once message from 1234567890@s.whatsapp.net<br>
+            <strong>Supporting Evidence:</strong> EVIDENCE_001
+        </div>
+
+        <div class="finding-item">
+            <strong>FINDING_002</strong> - recovered_message<br>
+            <strong>Confidence:</strong> <span class="confidence-high">95%</span><br>
+            <strong>Description:</strong> Recovered View Once message from 9876543210@s.whatsapp.net<br>
+            <strong>Supporting Evidence:</strong> EVIDENCE_001
+        </div>
+
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Summary</h2>
+        <table>
+            <tr><th>Total Evidence Items</th><td>1</td></tr>
+            <tr><th>Total Findings</th><td>2</td></tr>
+            <tr><th>High-Confidence Findings</th><td>2</td></tr>
+        </table>
+    </div>
+</body>
+</html>

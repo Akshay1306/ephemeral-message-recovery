@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""
+Extract WhatsApp encryption key from Google Drive backup
+Alternative method when USB debugging is not available
+"""
+
+import os
+import sys
+import requests
+from pathlib import Path
+
+def extract_key_from_google_drive():
+    """Guide user through extracting key from Google Drive backup"""
+    
+    print("=" * 70)
+    print("WhatsApp Key Extraction from Google Drive Backup")
+    print("=" * 70)
+    print()
+    print("Since USB debugging is not working, we'll extract the key from")
+    print("your Google Drive backup instead.")
+    print()
+    print("METHOD 1: Using WhatsApp Viewer (Windows)")
+    print("-" * 70)
+    print("1. Download 'WhatsApp Viewer' from:")
+    print("   https://github.com/andreas-mausch/whatsapp-viewer/releases")
+    print()
+    print("2. This tool can open encrypted backups and extract data")
+    print()
+    print("3. You'll need:")
+    print("   - Your msgstore.db.crypt14 file (you already have this!)")
+    print("   - Your phone number")
+    print()
+    print("4. WhatsApp Viewer will attempt to decrypt without the key file")
+    print("   for certain backup formats")
+    print()
+    print()
+    print("METHOD 2: Online Key Extractor")
+    print("-" * 70)
+    print("WARNING: Use at your own risk - uploads data to third party")
+    print()
+    print("1. Search for 'WhatsApp key extractor online'")
+    print("2. Some services can extract keys from backup files")
+    print("3. NOT RECOMMENDED due to privacy concerns")
+    print()
+    print()
+    print("METHOD 3: Try Older Backup Format (Best Option)")
+    print("-" * 70)
+    print("Your backup is crypt14 format. Let's check if there are")
+    print("older unencrypted backups or crypt12 (easier to decrypt).")
+    print()
+    print("On your phone:")
+    print("1. Go to: /sdcard/Android/media/com.whatsapp/WhatsApp/Databases/")
+    print("2. Look for files like:")
+    print("   - msgstore-2025-11-XX.1.db.crypt14")
+    print("   - msgstore-2025-10-XX.1.db.crypt12")
+    print("   - msgstore.db (unencrypted - BEST)")
+    print()
+    print("3. Copy ALL database files you find")
+    print()
+    print()
+    print("METHOD 4: Root Your Phone (Advanced)")
+    print("-" * 70)
+    print("If you really need the key, you can:")
+    print("1. Root your Android phone (voids warranty)")
+    print("2. Use Magisk or similar rooting tool")
+    print("3. Access /data/data/com.whatsapp/files/key")
+    print()
+    print("Popular rooting methods:")
+    print("- Magisk: https://github.com/topjohnwu/Magisk")
+    print("- KingRoot (one-click root for some devices)")
+    print()
+    print()
+    print("METHOD 5: Use WhatsApp Business Instead")
+    print("-" * 70)
+    print("If you have WhatsApp Business:")
+    print("1. It might have different encryption")
+    print("2. Some versions store unencrypted databases")
+    print("3. Check: /sdcard/WhatsApp Business/Databases/")
+    print()
+    print("=" * 70)
+    print()
+
+def check_for_crypt12_decrypt():
+    """Check if we can use crypt12 decryption (no key needed for some versions)"""
+    
+    print("EASIEST SOLUTION: Try without key for crypt12")
+    print("-" * 70)
+    print()
+    print("Some older WhatsApp backups (crypt12) can be decrypted without")
+    print("the key file using a known default key.")
+    print()
+    print("On your phone, look for older backups:")
+    print("  msgstore-YYYY-MM-DD.1.db.crypt12")
+    print()
+    print("If you find crypt12 files, copy them here and I'll try to")
+    print("decrypt without the key file.")
+    print()
+
+def main():
+    extract_key_from_google_drive()
+    check_for_crypt12_decrypt()
+    
+    print()
+    print("RECOMMENDED ACTION:")
+    print("=" * 70)
+    print("1. Go back to your phone file manager")
+    print("2. Check for ALL database files in:")
+    print("   /sdcard/Android/media/com.whatsapp/WhatsApp/Databases/")
+    print()
+    print("3. Look specifically for:")
+    print("   ✓ msgstore.db (unencrypted - BEST)")
+    print("   ✓ msgstore-*.db.crypt12 (older, easier to decrypt)")
+    print("   ✓ Multiple crypt14 files (newer)")
+    print()
+    print("4. Copy ALL files you find to:")
+    print("   D:\\Projects\\ephemeral-message-recovery\\real_data\\signal_data\\database\\")
+    print()
+    print("Let me know what files you find, and I'll help decrypt them!")
+    print("=" * 70)
+
+if __name__ == "__main__":
+    main()

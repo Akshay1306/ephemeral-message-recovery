@@ -1,7 +1,28 @@
-# Core dependencies
-sqlite3  # Built-in Python module for SQLite
-
-# Future additions (commented out for now)
-# pycryptodome  # For encrypted databases
-# pillow  # For image thumbnail processing
-# pandas  # For data analysis and reporting
+# Ephemeral Message Recovery Tool - Requirements
+# ================================================
+#
+# NO EXTERNAL DEPENDENCIES REQUIRED!
+#
+# This tool uses only Python standard library modules:
+#   - re (regular expressions)
+#   - os (file operations)  
+#   - sys (system operations)
+#   - argparse (command-line parsing)
+#   - datetime (date/time handling)
+#   - json (JSON serialization)
+#   - pathlib (path operations)
+#
+# Minimum Python version: 3.6+
+#
+# To verify your Python version:
+#   python --version
+#   python3 --version  (Linux/Mac)
+#
+# No pip install needed! Just run:
+#   python ephemeral_tool.py chat.txt
+#
+# ================================================
+# Future optional dependencies (for advanced features):
+# pycryptodome  # For encrypted WhatsApp database decryption
+# pillow        # For image thumbnail processing
+# pandas        # For advanced data analysis

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Chat Analysis Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        .section {
+            padding: 30px;
+        }
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .message-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        .message-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .message-card.view-once {
+            border-left-color: #FFA500;
+            background: #fff3e0;
+        }
+        .message-card.deleted {
+            border-left-color: #FF4444;
+            background: #ffebee;
+        }
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .message-sender {
+            font-weight: bold;
+            color: #667eea;
+        }
+        .message-time {
+            color: #999;
+            font-size: 14px;
+        }
+        .message-text {
+            color: #555;
+            line-height: 1.5;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .badge-warning {
+            background: #FFA500;
+            color: white;
+        }
+        .badge-danger {
+            background: #FF4444;
+            color: white;
+        }
+        .key-finding {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .key-finding h3 {
+            color: #2E7D32;
+            margin-top: 0;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 WhatsApp Chat Analysis Report</h1>
+            <p style="margin: 10px 0 0 0; opacity: 0.9;">Ephemeral Message Recovery Tool v1.0.0</p>
+            <p style="margin: 5px 0 0 0; font-size: 14px; opacity: 0.8;">
+                Generated: November 13, 2025 at 10:58 PM
+            </p>
+            <p style="margin: 5px 0 0 0; font-size: 12px; opacity: 0.7;">
+                Source: chat.txt
+            </p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Total Messages</div>
+                <div class="stat-number">532</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">View Once / Omitted</div>
+                <div class="stat-number" style="color: #FFA500;">73</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Deleted Messages</div>
+                <div class="stat-number" style="color: #FF4444;">6</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Other Media</div>
+                <div class="stat-number" style="color: #2196F3;">14</div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">📷 Images</div>
+                <div class="stat-number" style="color: #9C27B0; font-size: 28px;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">🎥 Videos</div>
+                <div class="stat-number" style="color: #FF5722; font-size: 28px;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">🎵 Audio</div>
+                <div class="stat-number" style="color: #009688; font-size: 28px;">4</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">📄 Documents</div>
+                <div class="stat-number" style="color: #607D8B; font-size: 28px;">45</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">📦 Archives</div>
+                <div class="stat-number" style="color: #FF9800; font-size: 28px;">5</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">❓ Unknown</div>
+                <div class="stat-number" style="color: #9E9E9E; font-size: 28px;">19</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="key-finding">
+                <h3>🎯 Key Finding</h3>
+                <p><strong>WhatsApp chat exports reveal metadata about "deleted" content!</strong></p>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li>View Once messages leave traces in export files</li>
+                    <li>Deleted messages show indicators in the export</li>
+                    <li>Timestamps and sender information remain intact</li>
+                    <li>This proves ephemeral content leaves recoverable evidence</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🔐 Confirmed View Once Messages</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                These messages were definitely sent as View Once (ephemeral) content and are no longer accessible.
+                Empty messages indicate viewed View Once content with unknown file type.
+            </p>
+
+            <h3 style="color: #9E9E9E; margin-top: 30px; border-left: 4px solid #9E9E9E; padding-left: 15px;">
+                ❓ Unknown Type (Viewed) (19)
+            </h3>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">my airtel</span>
+                    <span class="message-time">11/11/2025 11:48 PM</span>
+                </div>
+                <div class="message-text">(Empty - Viewed View Once)</div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">05/09/2025 10:55 PM</span>
+                </div>
+                <div class="message-text">(Empty - Viewed View Once)</div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">05/09/2025 10:53 PM</span>
+                </div>
+                <div class="message-text">(Empty - Viewed View Once)</div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">05/09/2025 10:51 PM</span>
+                </div>
+                <div class="message-text">(Empty - Viewed View Once)</div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/05/2025 3:06 PM</span>
+                </div>
+                <div class="message-text">(Empty - Viewed View Once)</div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/05/2025 11:43 AM</span>
+                </div>
+                <div class="message-text">(Empty - Viewed View Once)</div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">04/10/2025 6:58 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">21/09/2025 11:05 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">18/09/2025 12:50 AM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">18/09/2025 12:50 AM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">17/09/2025 11:50 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">17/09/2025 11:50 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">17/09/2025 11:50 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">17/09/2025 11:50 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">17/09/2025 11:50 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">06/09/2025 7:10 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:22 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">10/09/2024 11:41 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #9E9E9E;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">05/09/2024 10:26 PM</span>
+                </div>
+                <div class="message-text"><Media omitted></div>
+                <span class="badge badge-warning" style="background: #9E9E9E;">❓ UNKNOWN</span>
+            </div>
+</div>
+        <div class="section">
+            <h2 class="section-title">⚠️ Possible View Once / Omitted Media</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                These media files were omitted from the export (could be View Once or privacy settings).
+            </p>
+
+            <h3 style="color: #009688; margin-top: 30px; border-left: 4px solid #009688; padding-left: 15px;">
+                🎵 Audio Messages (4)
+            </h3>
+
+            <div class="message-card view-once" style="border-left-color: #009688;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">06/03/2025 9:27 AM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+LAN Security Threats and Mitigation.wav</div>
+                <span class="badge badge-warning" style="background: #009688;">🎵 AUDIO</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #009688;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">06/03/2025 9:27 AM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+LAN Security Threats and Mitigation (1).wav</div>
+                <span class="badge badge-warning" style="background: #009688;">🎵 AUDIO</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #009688;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">06/03/2025 9:27 AM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+LAN Security Threats and Mitigation.mp3</div>
+                <span class="badge badge-warning" style="background: #009688;">🎵 AUDIO</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #009688;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">06/03/2025 9:27 AM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+LAN Security Threats and Mitigation (1).mp3</div>
+                <span class="badge badge-warning" style="background: #009688;">🎵 AUDIO</span>
+            </div>
+
+            <h3 style="color: #607D8B; margin-top: 30px; border-left: 4px solid #607D8B; padding-left: 15px;">
+                📄 Documents (45)
+            </h3>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">15/10/2025 11:39 AM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Cloud Practicals.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">04/10/2025 12:40 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Akshaydeep Hazarika Hostel Fee.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">04/10/2025 12:40 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Print Reciept (1).pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">04/10/2025 12:40 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Akshaydeep Hazarika  mess fee (15750.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">03/09/2025 10:51 AM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Akshaydeep_ Hazarika_Resume.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:23 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Python Essentials 2.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:23 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Python Essentials 1.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:23 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Cyber Security Essentials.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:23 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Cisco Ideathon Registration form.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:23 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+CCNA Module2.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:23 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+CCNA Module1.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:23 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Introduction to Cyber Security.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:23 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Akshaydeep_Hazarika_Resume.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:22 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Forage(Mastercard).pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:22 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Forage(TATA).pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:22 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Tutorials Point.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:22 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Certificate for Akshaydeep Hazarika for _Feedback Form_ Application ..._.pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:22 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Ethical Hacking Training - Certificate of Completion (1).pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:22 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Internshala(NSDC).pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #607D8B;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">20/08/2025 1:22 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Akshaydeep Hazarika_Certificate_Of_Completion(RED USERS).pdf</div>
+                <span class="badge badge-warning" style="background: #607D8B;">📄 DOCUMENT</span>
+            </div>
+
+            <p style="text-align: center; color: #999; margin: 20px 0;">
+                ... and 25 more document files
+            </p>
+
+            <h3 style="color: #FF9800; margin-top: 30px; border-left: 4px solid #FF9800; padding-left: 15px;">
+                📦 Archive Files (5)
+            </h3>
+
+            <div class="message-card view-once" style="border-left-color: #FF9800;">
+                <div class="message-header">
+                    <span class="message-sender">my airtel</span>
+                    <span class="message-time">21/11/2024 3:13 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+DNS.zip</div>
+                <span class="badge badge-warning" style="background: #FF9800;">📦 ARCHIVE</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #FF9800;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">10/09/2024 10:36 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+File and Directory Management.rar</div>
+                <span class="badge badge-warning" style="background: #FF9800;">📦 ARCHIVE</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #FF9800;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">09/09/2024 12:09 AM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+kali.zip</div>
+                <span class="badge badge-warning" style="background: #FF9800;">📦 ARCHIVE</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #FF9800;">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">07/09/2024 10:53 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+Screenshots (2).zip</div>
+                <span class="badge badge-warning" style="background: #FF9800;">📦 ARCHIVE</span>
+            </div>
+
+            <div class="message-card view-once" style="border-left-color: #FF9800;">
+                <div class="message-header">
+                    <span class="message-sender">my airtel</span>
+                    <span class="message-time">07/09/2024 10:24 PM</span>
+                </div>
+                <div class="message-text"><Media omitted>
+ezyzip.zip</div>
+                <span class="badge badge-warning" style="background: #FF9800;">📦 ARCHIVE</span>
+            </div>
+</div>
+        <div class="section">
+            <h2 class="section-title">🗑️ Deleted Messages</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                These messages were deleted but their metadata remains in the export.
+            </p>
+
+            <div class="message-card deleted">
+                <div class="message-header">
+                    <span class="message-sender">my airtel</span>
+                    <span class="message-time">10/04/2025 11:55 PM</span>
+                </div>
+                <div class="message-text">This message was deleted</div>
+                <span class="badge badge-danger">🔴 DELETED</span>
+            </div>
+
+            <div class="message-card deleted">
+                <div class="message-header">
+                    <span class="message-sender">my airtel</span>
+                    <span class="message-time">10/04/2025 11:54 PM</span>
+                </div>
+                <div class="message-text">This message was deleted</div>
+                <span class="badge badge-danger">🔴 DELETED</span>
+            </div>
+
+            <div class="message-card deleted">
+                <div class="message-header">
+                    <span class="message-sender">my airtel</span>
+                    <span class="message-time">24/03/2025 12:20 PM</span>
+                </div>
+                <div class="message-text">This message was deleted</div>
+                <span class="badge badge-danger">🔴 DELETED</span>
+            </div>
+
+            <div class="message-card deleted">
+                <div class="message-header">
+                    <span class="message-sender">my airtel</span>
+                    <span class="message-time">24/03/2025 12:18 PM</span>
+                </div>
+                <div class="message-text">This message was deleted</div>
+                <span class="badge badge-danger">🔴 DELETED</span>
+            </div>
+
+            <div class="message-card deleted">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">10/10/2023 10:22 AM</span>
+                </div>
+                <div class="message-text">You deleted this message</div>
+                <span class="badge badge-danger">🔴 DELETED</span>
+            </div>
+
+            <div class="message-card deleted">
+                <div class="message-header">
+                    <span class="message-sender">Akshaydeep Hazarika</span>
+                    <span class="message-time">10/10/2023 10:12 AM</span>
+                </div>
+                <div class="message-text">You deleted this message</div>
+                <span class="badge badge-danger">🔴 DELETED</span>
+            </div>
+</div>
+        <div class="footer">
+            <p><strong>Ephemeral Message Recovery Tool v1.0.0</strong></p>
+            <p>Generated on November 13, 2025 at 10:58 PM</p>
+            <p style="margin-top: 10px; font-size: 12px;">
+                This report analyzes WhatsApp chat exports to identify View Once and deleted message metadata.<br>
+                For forensic purposes only. Handle with appropriate evidence management procedures.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+================================================================================
+FORENSIC ANALYSIS REPORT
+Ephemeral Message Recovery Tool
+================================================================================
+
+CASE INFORMATION
+--------------------------------------------------------------------------------
+Case Number:    2024-001
+Description:    WhatsApp View Once message recovery investigation
+Analyst:        Test Analyst
+Analysis Date:  2025-10-30 11:23:14
+
+EVIDENCE ITEMS
+--------------------------------------------------------------------------------
+
+EVIDENCE_001:
+  Type:         database
+  Source:       test_data/sample_msgstore.db
+  Description:  WhatsApp message database
+  SHA256:       abc123def456...
+  Collected:    2025-10-30 11:23:14
+
+EVIDENCE_002:
+  Type:         cache_file
+  Source:       test_data/mock_cache/view_once_12345.jpg
+  Description:  Cached View Once thumbnail
+  SHA256:       def789ghi012...
+  Collected:    2025-10-30 11:23:14
+
+FINDINGS
+--------------------------------------------------------------------------------
+
+FINDING_001:
+  Type:         recovered_message
+  Confidence:   95%
+  Description:  Recovered View Once message marked as deleted in database
+  Evidence:     EVIDENCE_001
+
+FINDING_002:
+  Type:         cached_media
+  Confidence:   90%
+  Description:  Found cached thumbnail matching deleted View Once message
+  Evidence:     EVIDENCE_001, EVIDENCE_002
+
+SUMMARY
+--------------------------------------------------------------------------------
+Total Evidence Items: 2
+Total Findings:       2
+High-Confidence:      2
+
+================================================================================
+END OF REPORT
+================================================================================
